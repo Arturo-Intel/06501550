@@ -38,24 +38,28 @@ float sinM(float x)
 
 float randA(vec2 inCoord)
 {
-    return fract(sinM(dot(inCoord, vec2(23.53, 44.0))) * 42350.45);
+    vec2 p = vec2(inCoord);
+    return fract(sinM(dot(p, vec2(23.53, 44.0))) * 42350.45);
 }
+
+uniform float value_U = 23.53;
+uniform float value_U2 = 44.0;
 
 float randB(vec2 inCoord)
 {
-    return fract(sinM(dot(inCoord, vec2(23.5, 44.0))) * 42350.45);
+    return fract(sinM(dot(inCoord, vec2(value_U, value_U2))) * 42350.45);
 }
 
 float perlinA(vec2 inCoord)
 {
-    vec2 i = floor(inCoord);
+    ivec2 i = ivec2(floor(inCoord));
     vec2 j = fract(inCoord);
     vec2 coord = smoothstep(0.0, 1.0, j);
 
     float a = randA(i);
-    float b = randA(i + vec2(1.0, 0.0));
-    float c = randA(i + vec2(0.0, 1.0));
-    float d = randA(i + vec2(1.0, 1.0));
+    float b = randA(i + ivec2(1.0, 0.0));
+    float c = randA(i + ivec2(0.0, 1.0));
+    float d = randA(i + ivec2(1.0, 1.0));
 
     return mix(mix(a, b, coord.x), mix(c, d, coord.x), coord.y);
 }
